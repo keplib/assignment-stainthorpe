@@ -5,6 +5,7 @@ const {
   getStudentDetail,
   setStudentStatus,
   updateStudent,
+  deleteStudent,
 } = require('./students-service');
 
 const handleGetAllStudents = asyncHandler(async (req, res) => {
@@ -40,10 +41,17 @@ const handleStudentStatus = asyncHandler(async (req, res) => {
   res.json(message);
 });
 
+const handleDeleteStudent = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  const message = await deleteStudent(id);
+  res.json(message);
+});
+
 module.exports = {
   handleGetAllStudents,
   handleGetStudentDetail,
   handleAddStudent,
   handleStudentStatus,
   handleUpdateStudent,
+  handleDeleteStudent,
 };
